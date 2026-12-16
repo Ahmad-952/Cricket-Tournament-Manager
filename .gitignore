@@ -1,0 +1,66 @@
+# Git Ignore File for Cricket Tournament Manager
+
+# Compiled Object files
+*.o
+*.obj
+
+# Executables
+cricket_manager
+cricket_manager.exe
+dataset_generator
+dataset_generator.exe
+*.out
+*.exe
+
+# Data files (optional - comment out if you want to track data)
+data/teams.txt
+data/players.txt
+data/matches.txt
+data/fixtures.txt
+data/generated_players.txt
+data/sample_teams.txt
+
+# IDE-specific files
+*.cbp
+*.layout
+*.depend
+*.workspace
+*.project
+*.cproject
+*.settings/
+.vscode/
+.idea/
+*.suo
+*.user
+*.sln
+*.vcxproj
+*.vcxproj.filters
+
+# Temporary files
+*~
+*.swp
+*.swo
+*.tmp
+*.temp
+*.bak
+*.log
+
+# Operating System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Build directories
+build/
+bin/
+obj/
+Debug/
+Release/
+
+# Documentation build artifacts
+docs/*.pdf
+docs/*.html
+
+# Keep these folders but ignore contents except .gitkeep
+!data/.gitkeep
+!docs/.gitkeep
