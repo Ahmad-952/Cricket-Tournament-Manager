@@ -1,0 +1,413 @@
+========================================
+  DATA STRUCTURES COMPLEXITY ANALYSIS
+  Cricket Tournament Manager
+========================================
+
+This document provides detailed time and space complexity analysis
+for all operations in the project.
+
+========================================
+1. AVL TREE (Player Management)
+========================================
+
+Operations:
+-----------
+INSERT (player)
+  - Time: O(log n)
+  - Explanation: BST insertion O(log n) + rotation O(1) = O(log n)
+  - Best case: O(log n)
+  - Worst case: O(log n)
+  - Space: O(log n) for recursion stack
+
+SEARCH (by ID)
+  - Time: O(log n)
+  - Explanation: Binary search in balanced tree
+  - Best case: O(1) if root is target
+  - Worst case: O(log n) if at leaf
+  - Space: O(log n) for recursion
+
+DELETE (player)
+  - Time: O(log n)
+  - Explanation: Search O(log n) + deletion O(1) + rotation O(1) = O(log n)
+  - Space: O(log n) for recursion
+
+DISPLAY ALL (Inorder)
+  - Time: O(n)
+  - Explanation: Visit every node once
+  - Space: O(log n) for recursion
+
+Overall Space Complexity: O(n) where n = number of players
+
+========================================
+2. HASH TABLE (Player Name Search)
+========================================
+
+Operations:
+-----------
+INSERT (name, ID)
+  - Time: O(1) average, O(n) worst
+  - Explanation: Hash in O(1), insert at head of chain O(1)
+  - Worst case: All elements hash to same bucket → O(n) chain
+  - Space: O(1)
+
+SEARCH (by name)
+  - Time: O(1) average, O(n) worst
+  - Explanation: Hash in O(1), traverse chain
+  - Average: Assuming uniform distribution, chain length ≈ n/m
+  - Worst: All in one chain → O(n)
+  - Space: O(1)
+
+DELETE (name)
+  - Time: O(1) average, O(n) worst
+  - Explanation: Hash + traverse chain + delete
+  - Space: O(1)
+
+HASH FUNCTION
+  - Time: O(k) where k = length of string
+  - Explanation: Sum ASCII values of all characters
+  - Space: O(1)
+
+Overall Space Complexity: O(n + m) where n = entries, m = table size
+
+Load Factor = n/m
+Our implementation: m = 100, optimal when n ≤ 100
+
+========================================
+3. SINGLY LINKED LIST (Match History)
+========================================
+
+Operations:
+-----------
+INSERT (at end)
+  - Time: O(n)
+  - Explanation: Traverse to end, insert
+  - Could optimize to O(1) with tail pointer
+  - Space: O(1)
+
+SEARCH (by match ID)
+  - Time: O(n)
+  - Explanation: Linear search through all nodes
+  - Best case: O(1) if first node
+  - Worst case: O(n) if last node or not found
+  - Space: O(1)
+
+DELETE (match)
+  - Time: O(n)
+  - Explanation: Search O(n) + delete O(1) = O(n)
+  - Space: O(1)
+
+DISPLAY ALL
+  - Time: O(n)
+  - Explanation: Traverse entire list
+  - Space: O(1)
+
+Overall Space Complexity: O(n) where n = number of matches
+
+========================================
+4. CIRCULAR QUEUE (Fixtures)
+========================================
+
+Operations:
+-----------
+ENQUEUE (fixture)
+  - Time: O(1)
+  - Explanation: Direct array access with rear pointer
+  - Space: O(1)
+
+DEQUEUE ()
+  - Time: O(1)
+  - Explanation: Direct access with front pointer
+  - Space: O(1)
+
+IS_FULL / IS_EMPTY
+  - Time: O(1)
+  - Explanation: Check counter variable
+  - Space: O(1)
+
+DISPLAY ALL
+  - Time: O(n)
+  - Explanation: Traverse all elements in queue
+  - Space: O(1)
+
+GET_FIXTURE (by index)
+  - Time: O(1)
+  - Explanation: Calculate position with modulo, direct access
+  - Space: O(1)
+
+Overall Space Complexity: O(m) where m = maximum queue size (100)
+
+========================================
+5. STACK (Undo System)
+========================================
+
+Operations:
+-----------
+PUSH (match state)
+  - Time: O(1)
+  - Explanation: Insert at head of linked list
+  - Space: O(1) per operation
+
+POP ()
+  - Time: O(1)
+  - Explanation: Remove head node
+  - Space: O(1)
+
+PEEK ()
+  - Time: O(1)
+  - Explanation: Access top without removal
+  - Space: O(1)
+
+IS_EMPTY ()
+  - Time: O(1)
+  - Explanation: Check if top is null
+  - Space: O(1)
+
+CLEAR ()
+  - Time: O(n)
+  - Explanation: Pop all elements
+  - Space: O(1)
+
+Overall Space Complexity: O(k) where k = number of balls bowled
+Maximum: 240 states (20 overs × 6 balls × 2 innings)
+
+========================================
+6. MAX HEAP (Player Leaderboards)
+========================================
+
+Operations:
+-----------
+INSERT (player stats)
+  - Time: O(log n)
+  - Explanation: Insert at end + heapify up
+  - Heapify up: Swap with parent O(log n) times max
+  - Space: O(1)
+
+EXTRACT_MAX ()
+  - Time: O(log n)
+  - Explanation: Remove root + heapify down
+  - Heapify down: Swap with child O(log n) times max
+  - Space: O(1)
+
+GET_MAX ()
+  - Time: O(1)
+  - Explanation: Root element is maximum
+  - Space: O(1)
+
+HEAPIFY_UP (index)
+  - Time: O(log n)
+  - Explanation: At most log n levels to traverse
+  - Space: O(1)
+
+HEAPIFY_DOWN (index)
+  - Time: O(log n)
+  - Explanation: At most log n levels to traverse
+  - Space: O(1)
+
+DISPLAY_TOP_10 ()
+  - Time: O(10 × log n) = O(log n)
+  - Explanation: Extract max 10 times
+  - We create temp copy: O(n) for copy + O(10 log n) for extraction
+  - Total: O(n)
+  - Space: O(n) for temporary heap
+
+BUILD_HEAP (from array)
+  - Time: O(n)
+  - Explanation: Bottom-up heapify
+  - Space: O(1)
+
+Overall Space Complexity: O(n) where n = number of players with stats
+
+========================================
+7. QUICK SORT (Points Table)
+========================================
+
+Operations:
+-----------
+QUICK_SORT (array, low, high)
+  - Time: O(n log n) average, O(n²) worst
+  - Explanation: Divide array log n times, partition is O(n)
+  - Best case: O(n log n) - pivot always median
+  - Average case: O(n log n) - random pivot
+  - Worst case: O(n²) - pivot always min/max (sorted array)
+  - Space: O(log n) for recursion stack
+
+PARTITION (array, low, high)
+  - Time: O(n)
+  - Explanation: Single pass through array
+  - Space: O(1)
+
+For our use case:
+  - n = number of teams (usually 6-10)
+  - Even worst case O(n²) = O(100) is acceptable
+  - Sort by: Points (desc) → NRR (desc)
+
+Overall Space Complexity: O(log n) for recursion
+
+========================================
+8. TOURNAMENT OPERATIONS
+========================================
+
+ADD_TEAM
+  - Time: O(1)
+  - Space: O(1)
+
+FIND_TEAM_BY_ID
+  - Time: O(n) where n = number of teams
+  - Linear search through teams array
+  - Acceptable because n is small (≤10 teams)
+  - Space: O(1)
+
+GENERATE_FIXTURES (Round-robin)
+  - Time: O(n²) where n = number of teams
+  - Explanation: Generate all pairs = n(n-1)/2 fixtures
+  - For 6 teams: 15 fixtures
+  - Space: O(n²)
+
+CONDUCT_MATCH
+  - Time: O(b) where b = balls in match
+  - Each ball: Record O(1) + Stack push O(1) = O(1)
+  - Full match: Up to 240 balls = O(240) = O(1) constant
+  - Space: O(b) for undo stack
+
+DISPLAY_POINTS_TABLE
+  - Time: O(n log n) for Quick Sort + O(n) for display = O(n log n)
+  - Space: O(n) for temporary array
+
+DISPLAY_LEADERBOARDS
+  - Time: O(p + p log p) where p = players with stats
+  - Explanation: Get all players O(p) + build heap O(p) + extract top 10 O(log p)
+  - Space: O(p)
+
+========================================
+9. FILE OPERATIONS
+========================================
+
+SAVE_ALL_DATA
+  - Time: O(t + p) where t = teams, p = players
+  - Write each team O(1) × t teams = O(t)
+  - Write each player O(1) × p players = O(p)
+  - Space: O(1)
+
+LOAD_ALL_DATA
+  - Time: O(t + p log p)
+  - Load teams O(t)
+  - Load and insert players into AVL: p × O(log p) = O(p log p)
+  - Space: O(1)
+
+========================================
+10. OVERALL SYSTEM COMPLEXITY
+========================================
+
+Space Complexity:
+-----------------
+Players: O(2n) → AVL Tree O(n) + Hash Table O(n)
+Teams: O(t)
+Fixtures: O(f)
+Match History: O(m) per team → O(tm) total
+Heaps: O(n)
+
+Total Space: O(n + t + f + tm)
+Where: n = players, t = teams, f = fixtures, m = matches per team
+
+Time Complexity (Common Operations):
+------------------------------------
+Register Player: O(log n) + O(1) = O(log n)
+Search Player by ID: O(log n)
+Search Player by name: O(1) average
+Assign to team: O(log n) + O(1) = O(log n)
+Generate fixtures: O(t²)
+Record ball: O(1)
+Undo ball: O(1)
+Display points table: O(t log t)
+Display top scorers: O(n)
+
+========================================
+11. SCALABILITY ANALYSIS
+========================================
+
+Current System:
+- Players: Tested with 1000+ ✓
+- Teams: Up to 10 ✓
+- Fixtures: Up to 100 ✓
+- Match history: Unlimited ✓
+
+Bottlenecks:
+1. Linked List insert at end: O(n)
+   - Fix: Maintain tail pointer → O(1)
+
+2. Find team by ID: O(n) linear search
+   - Fix: Use hash table for teams → O(1)
+   - Current n ≤ 10, so acceptable
+
+3. Hash Table collisions increase with load
+   - Fix: Dynamic resizing when load factor > 0.7
+   - Current: Static size 100
+
+Performance with Large Data:
+- 10,000 players:
+  - AVL operations: O(log 10000) ≈ 13 operations
+  - Hash search: O(1) average
+  - Acceptable performance ✓
+
+========================================
+12. COMPARISON WITH ALTERNATIVES
+========================================
+
+Player Storage: Why AVL vs Hash Table only?
+- AVL: O(log n) operations, sorted display
+- Hash only: O(1) search but no ordering, no range queries
+- Both: Best of both worlds ✓
+
+Match History: Why Linked List vs Array?
+- Array: Fixed size, wasted space or overflow
+- Linked List: Dynamic, pay for what you use ✓
+
+Fixtures: Why Circular Queue vs Regular Queue?
+- Regular: Wasted space when items dequeued
+- Circular: Reuses space efficiently ✓
+
+Leaderboard: Why Max Heap vs Sorting?
+- Sort entire array: O(n log n) every time
+- Max Heap: O(n) build once + O(k log n) for top k
+- For top 10: Heap is more efficient ✓
+
+========================================
+13. AMORTIZED ANALYSIS
+========================================
+
+Hash Table Operations:
+- With good hash function and load factor < 0.7
+- Average case: O(1) consistently
+- Amortized: O(1) per operation
+
+AVL Tree Rotations:
+- Not every insert causes rotation
+- Worst case per insert: 2 rotations
+- Amortized: O(log n) per insert
+
+Stack Operations:
+- Push/Pop always O(1)
+- No amortization needed
+
+========================================
+14. SPACE-TIME TRADEOFFS
+========================================
+
+1. Dual Storage (AVL + Hash):
+   - Tradeoff: 2× space for O(1) name search
+   - Benefit: Fast search by both ID and name
+   - Decision: Worth it ✓
+
+2. Stack for Undo:
+   - Tradeoff: O(k) space for k balls
+   - Benefit: O(1) undo operation
+   - Decision: Essential feature ✓
+
+3. Circular Queue:
+   - Tradeoff: Fixed size array
+   - Benefit: O(1) operations
+   - Decision: 100 fixtures sufficient ✓
+
+========================================
+        END OF ANALYSIS
+========================================

@@ -1,0 +1,545 @@
+========================================
+  TEST CASES DOCUMENTATION
+  Cricket Tournament Manager
+========================================
+
+This document contains detailed test cases for all features
+and data structures in the project.
+
+========================================
+TEST CASE 1: AVL Tree Insertion
+========================================
+Test ID: TC-AVL-01
+Feature: Player Registration and AVL Tree Insertion
+Priority: High
+
+Input:
+- Register 5 players with IDs: 1001, 1002, 1003, 1004, 1005
+
+Expected Output:
+- All players inserted successfully
+- Tree remains balanced (balance factor ≤ 1)
+- Players can be searched by ID
+
+Test Steps:
+1. Register player with ID 1001
+2. Register player with ID 1002
+3. Register player with ID 1003 (may trigger rotation)
+4. Register player with ID 1004
+5. Register player with ID 1005 (may trigger rotation)
+6. Search for player 1003
+7. Display all players (should be in sorted order)
+
+Pass Criteria:
+✓ All 5 players registered
+✓ No duplicate IDs
+✓ Search returns correct player
+✓ Display shows sorted order
+
+Result: PASS / FAIL
+Notes: 
+
+========================================
+TEST CASE 2: AVL Tree Rotations
+========================================
+Test ID: TC-AVL-02
+Feature: AVL Tree Self-Balancing (LL, RR, LR, RL Cases)
+Priority: High
+
+Input:
+- Insert players in sequential order: 1001, 1002, 1003 (RR case)
+
+Expected Output:
+- After inserting 1003, tree performs left rotation
+- Final tree structure:
+       1002
+      /    \
+   1001    1003
+
+Test Steps:
+1. Start with empty tree
+2. Insert 1001 (becomes root)
+3. Insert 1002 (becomes right child of 1001)
+4. Insert 1003 (triggers RR rotation)
+5. Verify tree structure
+
+Pass Criteria:
+✓ Rotation performed correctly
+✓ Balance factor of all nodes ≤ 1
+✓ All nodes still accessible
+
+Result: PASS / FAIL
+Notes:
+
+========================================
+TEST CASE 3: Hash Table Name Search
+========================================
+Test ID: TC-HASH-01
+Feature: Player Search by Name
+Priority: High
+
+Input:
+- Register players: "Babar Azam", "Shaheen Afridi", "Hasan Ali"
+- Search for "Shaheen Afridi"
+
+Expected Output:
+- Player found with correct ID
+- Display player details
+
+Test Steps:
+1. Register 3 players with unique names
+2. Search by name "Shaheen Afridi"
+3. Verify correct player ID returned
+4. Search for non-existent name "John Doe"
+5. Verify "not found" message
+
+Pass Criteria:
+✓ Correct player found by name
+✓ Correct player ID returned
+✓ Non-existent name handled gracefully
+
+Result: PASS / FAIL
+Notes:
+
+========================================
+TEST CASE 4: Hash Table Collision Handling
+========================================
+Test ID: TC-HASH-02
+Feature: Collision Resolution with Separate Chaining
+Priority: Medium
+
+Input:
+- Insert multiple players whose names hash to same index
+- Example: Create names with same ASCII sum
+
+Expected Output:
+- All players inserted successfully
+- Chaining visible when displaying hash table
+- All players searchable
+
+Test Steps:
+1. Calculate hash values to find colliding names
+2. Insert 3 players with colliding hashes
+3. Display hash table structure
+4. Search for each player by name
+5. Verify all found correctly
+
+Pass Criteria:
+✓ All players inserted despite collision
+✓ Chain structure visible
+✓ All players searchable
+
+Result: PASS / FAIL
+Notes:
+
+========================================
+TEST CASE 5: Linked List - Match History
+========================================
+Test ID: TC-LL-01
+Feature: Team Match History Storage
+Priority: High
+
+Input:
+- Add team "Karachi Kings"
+- Add 3 matches to history
+
+Expected Output:
+- All matches stored in chronological order
+- Display shows complete history
+
+Test Steps:
+1. Create team
+2. Add Match 1: vs Lahore, Won
+3. Add Match 2: vs Islamabad, Lost
+4. Add Match 3: vs Peshawar, Won
+5. Display match history
+6. Search for Match 2
+
+Pass Criteria:
+✓ All matches inserted
+✓ Chronological order maintained
+✓ Search returns correct match
+✓ Display shows all matches
+
+Result: PASS / FAIL
+Notes:
+
+========================================
+TEST CASE 6: Circular Queue - Fixtures
+========================================
+Test ID: TC-CQ-01
+Feature: Round-Robin Fixture Generation
+Priority: High
+
+Input:
+- 4 teams: A, B, C, D
+- Generate round-robin fixtures
+
+Expected Output:
+- 6 fixtures generated: A-B, A-C, A-D, B-C, B-D, C-D
+- No duplicate fixtures
+- All teams play each other once
+
+Test Steps:
+1. Add 4 teams
+2. Generate round-robin fixtures
+3. Count fixtures (should be 6)
+4. Verify each team appears in multiple fixtures
+5. Check no duplicates
+
+Pass Criteria:
+✓ Correct number of fixtures: n(n-1)/2 = 6
+✓ No duplicates
+✓ Every team plays every other team once
+
+Result: PASS / FAIL
+Notes:
+
+========================================
+TEST CASE 7: Circular Queue - Full and Empty
+========================================
+Test ID: TC-CQ-02
+Feature: Queue Full and Empty Conditions
+Priority: Medium
+
+Input:
+- Enqueue fixtures until full
+- Dequeue all fixtures
+
+Expected Output:
+- Full condition handled
+- Empty condition handled
+- Circular reuse of space
+
+Test Steps:
+1. Enqueue 100 fixtures (maximum)
+2. Try to enqueue 101st fixture (should fail)
+3. Dequeue 50 fixtures
+4. Enqueue 50 more fixtures (circular reuse)
+5. Verify all operations successful
+6. Dequeue all remaining
+7. Try to dequeue from empty (should fail)
+
+Pass Criteria:
+✓ Full condition detected
+✓ Empty condition detected
+✓ Circular space reuse works
+✓ No data loss
+
+Result: PASS / FAIL
+Notes:
+
+========================================
+TEST CASE 8: Stack - Undo Ball
+========================================
+Test ID: TC-STK-01
+Feature: Undo Last Ball in Match
+Priority: High
+
+Input:
+- Start match: Team A vs Team B
+- Record 5 balls
+- Undo 2 balls
+
+Expected Output:
+- Score reverts to state after 3rd ball
+- All statistics restored correctly
+
+Test Steps:
+1. Start match (0-0)
+2. Ball 1: 4 runs (Score: 4-0)
+3. Ball 2: 1 run (Score: 5-0)
+4. Ball 3: Wicket (Score: 5-1)
+5. Ball 4: 6 runs (Score: 11-1)
+6. Ball 5: 2 runs (Score: 13-1)
+7. Undo last ball (Should be: 11-1)
+8. Undo again (Should be: 5-1)
+9. Verify scores, overs, wickets
+
+Pass Criteria:
+✓ Score restored to 11-1 after first undo
+✓ Score restored to 5-1 after second undo
+✓ Overs count correct
+✓ Wickets count correct
+
+Result: PASS / FAIL
+Notes:
+
+========================================
+TEST CASE 9: Stack - Empty Stack Undo
+========================================
+Test ID: TC-STK-02
+Feature: Handle Undo When No Balls Recorded
+Priority: Medium
+
+Input:
+- Start new match
+- Press undo without recording any balls
+
+Expected Output:
+- Error message: "No balls to undo"
+- No crash or undefined behavior
+
+Test Steps:
+1. Start new match
+2. Attempt undo
+3. Verify error message
+4. Record 1 ball
+5. Undo successfully
+6. Attempt undo again (now empty)
+7. Verify error message again
+
+Pass Criteria:
+✓ Empty stack detected
+✓ Appropriate error message
+✓ No crash
+✓ System remains stable
+
+Result: PASS / FAIL
+Notes:
+
+========================================
+TEST CASE 10: Max Heap - Top Run Scorers
+========================================
+Test ID: TC-HEAP-01
+Feature: Display Top 10 Run Scorers
+Priority: High
+
+Input:
+- Register 15 players with varying run statistics
+- Display top 10 run scorers
+
+Expected Output:
+- Top 10 players displayed in descending order
+- Correct ranks
+- No duplicates
+
+Test Steps:
+1. Register 15 players with runs: 500, 450, 400, ..., 100
+2. Request top 10 run scorers
+3. Verify order (highest first)
+4. Verify ranks 1-10
+5. Verify 11th-15th players not shown
+
+Pass Criteria:
+✓ Exactly 10 players shown
+✓ Correct descending order
+✓ Highest scorer ranked #1
+✓ Statistics accurate
+
+Result: PASS / FAIL
+Notes:
+
+========================================
+TEST CASE 11: Max Heap - Less Than 10 Players
+========================================
+Test ID: TC-HEAP-02
+Feature: Handle Top 10 When Fewer Than 10 Exist
+Priority: Medium
+
+Input:
+- Only 5 players registered
+- Request top 10 run scorers
+
+Expected Output:
+- All 5 players displayed
+- No errors or blank entries
+
+Test Steps:
+1. Register 5 players
+2. Request top 10
+3. Verify all 5 shown
+4. Verify no blank entries
+5. Verify correct order
+
+Pass Criteria:
+✓ All available players shown
+✓ No errors
+✓ Correct order maintained
+
+Result: PASS / FAIL
+Notes:
+
+========================================
+TEST CASE 12: Quick Sort - Points Table
+========================================
+Test ID: TC-QS-01
+Feature: Sort Teams by Points and NRR
+Priority: High
+
+Input:
+- 6 teams with various points and NRR values
+- Team A: 6 points, NRR +1.5
+- Team B: 6 points, NRR +2.0
+- Team C: 4 points, NRR +0.5
+- Team D: 4 points, NRR -0.5
+- Team E: 2 points, NRR +1.0
+- Team F: 0 points, NRR -1.0
+
+Expected Output:
+Sorted order:
+1. Team B (6 pts, +2.0)
+2. Team A (6 pts, +1.5)
+3. Team C (4 pts, +0.5)
+4. Team D (4 pts, -0.5)
+5. Team E (2 pts, +1.0)
+6. Team F (0 pts, -1.0)
+
+Test Steps:
+1. Create 6 teams with above statistics
+2. Display points table
+3. Verify sort order
+4. Check points descending
+5. Check NRR as tiebreaker
+
+Pass Criteria:
+✓ Primary sort by points (descending)
+✓ Secondary sort by NRR (descending)
+✓ All teams displayed
+✓ Correct ranking
+
+Result: PASS / FAIL
+Notes:
+
+========================================
+TEST CASE 13: Net Run Rate Calculation
+========================================
+Test ID: TC-NRR-01
+Feature: Calculate Net Run Rate Correctly
+Priority: High
+
+Input:
+Team stats:
+- Runs scored: 400
+- Overs faced: 40.0
+- Runs conceded: 350
+- Overs bowled: 40.0
+
+Expected Output:
+- NRR = (400/40) - (350/40) = 10 - 8.75 = +1.25
+
+Test Steps:
+1. Create team with above stats
+2. Calculate NRR
+3. Verify calculation
+4. Display team details
+5. Check NRR displayed correctly
+
+Pass Criteria:
+✓ NRR calculated correctly
+✓ Formula applied: (RS/OF) - (RC/OB)
+✓ Positive/negative sign correct
+✓ Decimal precision maintained
+
+Result: PASS / FAIL
+Notes:
+
+========================================
+TEST CASE 14: Complete Match Simulation
+========================================
+Test ID: TC-MATCH-01
+Feature: Full Match with Ball-by-Ball Scoring
+Priority: High
+
+Input:
+- Team A vs Team B
+- 5 overs per innings
+- Record all 60 balls (5×6×2)
+
+Expected Output:
+- Complete match recorded
+- Winner determined
+- Statistics updated for both teams
+- Match history added to both teams
+
+Test Steps:
+1. Start match: Team A vs Team B, 5 overs
+2. First innings: Record 30 balls
+3. Verify innings ends at 5 overs
+4. Second innings: Record 30 balls
+5. Verify match completes
+6. Check winner announced
+7. Verify team statistics updated
+8. Check match history added
+
+Pass Criteria:
+✓ All balls recorded correctly
+✓ Innings switch at correct time
+✓ Winner determined correctly
+✓ Statistics updated
+✓ No crashes or errors
+
+Result: PASS / FAIL
+Notes:
+
+========================================
+TEST CASE 15: Large Dataset - 1000+ Players
+========================================
+Test ID: TC-PERF-01
+Feature: Handle 1000+ Player Records
+Priority: High
+
+Input:
+- Load 1000 generated players
+- Perform various operations
+
+Expected Output:
+- All players loaded successfully
+- Search operations remain fast
+- No performance degradation
+
+Test Steps:
+1. Run DatasetGenerator (1000 players)
+2. Load generated data
+3. Search for player by ID (measure time)
+4. Search for player by name (measure time)
+5. Display all players
+6. Insert new player
+7. Delete existing player
+8. Verify AVL tree remains balanced
+
+Pass Criteria:
+✓ All 1000 players loaded
+✓ Search by ID < 1 second
+✓ Search by name < 1 second
+✓ No memory errors
+✓ Tree remains balanced
+
+Result: PASS / FAIL
+Notes:
+
+========================================
+SUMMARY OF TEST RESULTS
+========================================
+
+Total Test Cases: 15
+
+Data Structure Coverage:
+- AVL Tree: 2 tests
+- Hash Table: 2 tests
+- Linked List: 1 test
+- Circular Queue: 2 tests
+- Stack: 2 tests
+- Max Heap: 2 tests
+
+Feature Coverage:
+- Quick Sort: 1 test
+- NRR Calculation: 1 test
+- Match Simulation: 1 test
+- Large Dataset: 1 test
+
+Pass Rate: ____ / 15 (____ %)
+
+Critical Issues Found:
+[List any issues]
+
+Recommendations:
+[List any improvements]
+
+Tested By: ______________
+Date: ______________
+Signature: ______________
+
+========================================
+        END OF TEST CASES
+========================================

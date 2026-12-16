@@ -1,0 +1,383 @@
+========================================
+  QUICK START GUIDE
+  Cricket Tournament Manager
+========================================
+
+This guide helps you get started quickly with the project.
+
+========================================
+STEP 1: VERIFY PROJECT STRUCTURE
+========================================
+
+Your project should have this structure:
+
+DSA Project/
+├── include/        (9 header files)
+├── src/           (12 .cpp files)
+├── data/          (empty initially)
+├── docs/          (documentation files)
+├── Makefile
+└── README.txt
+
+========================================
+STEP 2: COMPILE THE PROJECT
+========================================
+
+OPTION A: Using Makefile (Recommended)
+--------------------------------------
+Open terminal in project directory:
+
+Windows (PowerShell/CMD):
+   mingw32-make
+
+Linux/Mac:
+   make
+
+Output should show:
+   "Build successful!"
+   "Run with: ./cricket_manager"
+
+OPTION B: Manual Compilation
+----------------------------
+Windows:
+   g++ -std=c++17 -Iinclude src/main.cpp src/Player.cpp src/Team.cpp src/AVLTree.cpp src/HashTable.cpp src/LinkedList.cpp src/MaxHeap.cpp src/CircularQueue.cpp src/Stack.cpp src/Match.cpp src/Tournament.cpp -o cricket_manager
+
+Linux/Mac:
+   g++ -std=c++17 -Iinclude src/*.cpp -o cricket_manager
+
+========================================
+STEP 3: RUN THE PROGRAM
+========================================
+
+Windows:
+   cricket_manager.exe
+
+Linux/Mac:
+   ./cricket_manager
+
+You should see the main menu!
+
+========================================
+STEP 4: QUICK DEMO (5 Minutes)
+========================================
+
+Follow these steps for a quick demonstration:
+
+1. ADD TEAMS (Option 1)
+   -------------------
+   - Select: 1. Team Management
+   - Select: 1. Add Team
+   - Add Team 1:
+     Name: Karachi Kings
+     City: Karachi
+     Coach: Imran Tahir
+   - Add Team 2:
+     Name: Lahore Qalandars
+     City: Lahore
+     Coach: Aaqib Javed
+   - Repeat for 4-6 teams
+
+2. REGISTER PLAYERS (Option 2)
+   ---------------------------
+   - Select: 2. Player Management
+   - Select: 1. Register Player
+   - Register 5-10 players:
+     Name: Babar Azam
+     Age: 28
+     Role: Batsman
+   - Continue registering players
+
+3. ASSIGN PLAYERS TO TEAMS (Option 2)
+   -----------------------------------
+   - Select: 2. Player Management
+   - Select: 8. Assign Player to Team
+   - Enter Player ID: 1001
+   - Enter Team ID: 1
+   - Repeat for all players
+
+4. GENERATE FIXTURES (Option 3)
+   ----------------------------
+   - Select: 3. Tournament Fixtures
+   - Select: 1. Generate Round-Robin Fixtures
+   - Fixtures created automatically!
+   - Select: 2. View All Fixtures
+
+5. PLAY A MATCH (Option 4)
+   -----------------------
+   - Select: 4. Live Match Scoring
+   - Enter Fixture ID: 1
+   - Enter overs: 5 (for quick demo)
+   - Record balls:
+     * Press 1 to record ball
+     * Enter runs: 4
+     * Wicket: n
+     * Wide: n
+     * No-ball: n
+     * Bye: n
+     * Leg-bye: n
+   - Continue until innings completes
+   - Play second innings
+   - Match result displayed!
+
+6. VIEW POINTS TABLE (Option 5)
+   ----------------------------
+   - Select: 5. Points Table
+   - See tournament standings with NRR
+
+7. TEST UNDO FEATURE
+   ------------------
+   - During a match, record a ball
+   - Select: 2. Undo Last Ball
+   - Score reverts to previous state!
+
+========================================
+STEP 5: TEST DATA STRUCTURES
+========================================
+
+A. TEST AVL TREE
+-----------------
+- Register 10+ players
+- Search by ID: Option 2 → 4
+- Observe O(log n) search speed
+
+B. TEST HASH TABLE
+------------------
+- Search player by name: Option 2 → 5
+- Enter full name
+- Observe instant search!
+
+C. TEST LINKED LIST
+-------------------
+- Play 2-3 matches
+- View team details: Option 1 → 3
+- Select: 7. View Team Match History
+- See chronological match list
+
+D. TEST CIRCULAR QUEUE
+----------------------
+- Generate fixtures
+- View upcoming fixtures
+- Play matches
+- Fixtures marked as completed
+
+E. TEST STACK
+-------------
+- During match scoring
+- Record several balls
+- Use undo multiple times
+- Verify score restoration
+
+F. TEST MAX HEAP
+----------------
+- After playing matches
+- Select: 6. Top Run Scorers
+- Select: 7. Top Wicket Takers
+- See ranked lists!
+
+========================================
+STEP 6: GENERATE 1000+ RECORDS
+========================================
+
+1. Compile dataset generator:
+   make generator
+
+2. Run generator:
+   ./dataset_generator
+
+3. Enter: 1000 (or more)
+
+4. File created: data/generated_players.txt
+
+5. This demonstrates:
+   - AVL Tree with large dataset
+   - Hash Table collision handling
+   - Performance testing
+
+========================================
+STEP 7: SAVE YOUR DATA
+========================================
+
+- Select: 9. Save Data
+- Data saved to data/ folder
+- Next run will load saved data
+
+========================================
+TROUBLESHOOTING
+========================================
+
+PROBLEM: Compilation error "g++ not found"
+SOLUTION: Install MinGW (Windows) or g++ (Linux/Mac)
+   Windows: Download MinGW from mingw.org
+   Linux: sudo apt-get install g++
+   Mac: xcode-select --install
+
+PROBLEM: "No such file or directory" for includes
+SOLUTION: Make sure you're in project root directory
+   Check: ls include/ should show .h files
+
+PROBLEM: Linker errors
+SOLUTION: Compile all .cpp files together
+   Include all source files in compile command
+
+PROBLEM: Program crashes on input
+SOLUTION: Check for invalid inputs
+   - Don't enter letters when numbers expected
+   - Don't use negative IDs
+   - Press Enter after each input
+
+PROBLEM: "Cannot open data file"
+SOLUTION: Create data folder
+   mkdir data
+
+========================================
+TIPS FOR DEMONSTRATION
+========================================
+
+1. PREPARE BEFORE DEMO
+   - Add 6 teams before demo
+   - Register 20+ players
+   - Assign players to teams
+   - Generate fixtures
+   - Play 2-3 matches
+
+2. DEMONSTRATE EACH DATA STRUCTURE
+   - AVL: Quick player search
+   - Hash: Name search
+   - List: Match history
+   - Queue: Fixture management
+   - Stack: Undo ball
+   - Heap: Top 10 lists
+
+3. SHOW SORTING
+   - Display points table
+   - Explain Quick Sort
+   - Show NRR tiebreaker
+
+4. EXPLAIN COMPLEXITY
+   - Mention O(log n) for AVL
+   - Mention O(1) for Hash
+   - Have complexity table ready
+
+5. BE READY TO MODIFY
+   - Instructor may ask to add feature
+   - Know where each function is
+   - Understand the code flow
+
+========================================
+SAMPLE DEMO SCRIPT (10 MINUTES)
+========================================
+
+MINUTE 0-1: Introduction
+- "This is Cricket Tournament Manager using 6 data structures"
+- "I'll demonstrate each one"
+
+MINUTE 1-2: Player Management (AVL + Hash)
+- "Register a player - stored in AVL Tree"
+- "Search by ID - O(log n) operation"
+- "Search by name - Hash Table O(1)"
+
+MINUTE 2-3: Team & Match History (Linked List)
+- "View team details"
+- "Match history stored in Linked List"
+- "Dynamic size, chronological order"
+
+MINUTE 3-4: Fixtures (Circular Queue)
+- "Generate round-robin fixtures"
+- "Stored in Circular Queue"
+- "FIFO scheduling"
+
+MINUTE 4-6: Live Match (Stack)
+- "Ball-by-ball scoring"
+- "Each ball saved to Stack"
+- "Demonstrate undo - restores previous state"
+- "Stack is LIFO - perfect for undo"
+
+MINUTE 6-7: Leaderboards (Max Heap)
+- "Top 10 run scorers"
+- "Max Heap - root is maximum"
+- "Extract max 10 times"
+- "O(log n) per extraction"
+
+MINUTE 7-8: Points Table (Quick Sort)
+- "Display tournament standings"
+- "Custom Quick Sort implementation"
+- "Sort by points, then NRR"
+- "O(n log n) time complexity"
+
+MINUTE 8-9: Large Dataset
+- "Generated 1000+ players"
+- "AVL Tree maintains balance"
+- "Search still fast - O(log n)"
+
+MINUTE 9-10: Questions
+- Answer any questions
+- Show specific code if asked
+- Explain any algorithm in detail
+
+========================================
+VIVA QUESTIONS TO PREPARE
+========================================
+
+Easy:
+1. What data structures did you use?
+2. Why AVL Tree and not regular BST?
+3. How does hash function work?
+4. What is LIFO? What is FIFO?
+5. What is NRR?
+
+Medium:
+1. Explain AVL rotation (draw diagram)
+2. How do you handle hash collisions?
+3. What is time complexity of Quick Sort?
+4. How does undo stack work?
+5. Explain heap property
+
+Hard:
+1. Prove AVL operations are O(log n)
+2. Compare different collision resolution methods
+3. Why is Quick Sort better than Bubble Sort?
+4. Optimize linked list insert to O(1)
+5. Build heap from array in O(n)
+
+========================================
+FINAL CHECKLIST
+========================================
+
+Before Submission:
+[ ] All files compile without errors
+[ ] All features work correctly
+[ ] README.txt completed
+[ ] Documentation in docs/ folder
+[ ] Git repository created
+[ ] Minimum 15 commits
+[ ] Code properly commented
+[ ] Test cases documented
+[ ] Viva guide reviewed
+[ ] Demo practiced
+
+Before Viva:
+[ ] Project compiles on lab PC
+[ ] Data already loaded (teams/players)
+[ ] Know where each data structure code is
+[ ] Can explain every function
+[ ] Complexity table memorized
+[ ] Rotation diagrams ready
+[ ] Practiced dry runs
+[ ] Confident and prepared!
+
+========================================
+GOOD LUCK! 🏏
+========================================
+
+Remember:
+- You built this from scratch
+- You understand every line
+- You can explain any part
+- You've got this!
+
+Questions? Issues?
+Review the VIVA_GUIDE.txt for detailed explanations.
+
+========================================
+        END OF QUICK START GUIDE
+========================================

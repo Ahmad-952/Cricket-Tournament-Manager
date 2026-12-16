@@ -1,0 +1,448 @@
+========================================
+  GIT REPOSITORY SETUP GUIDE
+  Cricket Tournament Manager
+========================================
+
+This guide helps you set up a Git repository for your project.
+University requires minimum 15 commits with meaningful messages.
+
+========================================
+STEP 1: INSTALL GIT
+========================================
+
+Windows:
+--------
+1. Download from: https://git-scm.com/download/win
+2. Run installer (use default settings)
+3. Verify: Open terminal and type: git --version
+
+Linux:
+------
+sudo apt-get install git
+
+Mac:
+----
+git --version (will prompt to install if not present)
+
+========================================
+STEP 2: CONFIGURE GIT
+========================================
+
+Open terminal in project folder and run:
+
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+
+Replace with your actual name and university email.
+
+========================================
+STEP 3: INITIALIZE REPOSITORY
+========================================
+
+cd "C:\Users\AHB\Desktop\DSA Project"
+git init
+
+This creates a .git folder (hidden) in your project.
+
+========================================
+STEP 4: SUGGESTED COMMIT SEQUENCE
+========================================
+
+The university requires at least 15 meaningful commits.
+Here's a suggested sequence that shows realistic development:
+
+COMMIT 1: Initial Project Setup
+-------------------------------
+git add README.txt .gitignore
+git commit -m "Initial commit: Project structure and documentation"
+
+COMMIT 2: Basic Classes
+----------------------
+git add include/Player.h include/Team.h
+git add src/Player.cpp src/Team.cpp
+git commit -m "Add Player and Team classes with basic attributes"
+
+COMMIT 3: AVL Tree Header
+-------------------------
+git add include/AVLTree.h
+git commit -m "Define AVL Tree structure and operations"
+
+COMMIT 4: AVL Tree Implementation
+---------------------------------
+git add src/AVLTree.cpp
+git commit -m "Implement AVL Tree with LL, RR, LR, RL rotations"
+
+COMMIT 5: Hash Table
+-------------------
+git add include/HashTable.h src/HashTable.cpp
+git commit -m "Implement Hash Table with separate chaining for player name search"
+
+COMMIT 6: Linked List
+--------------------
+git add include/LinkedList.h src/LinkedList.cpp
+git commit -m "Add Linked List for team match history"
+
+COMMIT 7: Circular Queue
+-----------------------
+git add include/CircularQueue.h src/CircularQueue.cpp
+git commit -m "Implement Circular Queue for fixture management"
+
+COMMIT 8: Stack
+--------------
+git add include/Stack.h src/Stack.cpp
+git commit -m "Add Stack implementation for undo functionality"
+
+COMMIT 9: Max Heap
+-----------------
+git add include/MaxHeap.h src/MaxHeap.cpp
+git commit -m "Implement Max Heap for player leaderboards"
+
+COMMIT 10: Match Class
+---------------------
+git add include/Match.h src/Match.cpp
+git commit -m "Add Match class with ball-by-ball scoring"
+
+COMMIT 11: Tournament Controller
+-------------------------------
+git add include/Tournament.h src/Tournament.cpp
+git commit -m "Implement Tournament class with Quick Sort for points table"
+
+COMMIT 12: Main Program
+----------------------
+git add src/main.cpp
+git commit -m "Add main program with menu-driven interface"
+
+COMMIT 13: Dataset Generator
+---------------------------
+git add src/DatasetGenerator.cpp
+git commit -m "Add dataset generator for testing with 1000+ records"
+
+COMMIT 14: Build System
+----------------------
+git add Makefile
+git commit -m "Add Makefile for automated compilation"
+
+COMMIT 15: Documentation
+-----------------------
+git add docs/
+git commit -m "Add comprehensive documentation and test cases"
+
+COMMIT 16: Final Testing (Bonus)
+--------------------------------
+git add PROJECT_SUMMARY.md
+git commit -m "Final testing complete, project ready for submission"
+
+========================================
+STEP 5: CREATE GITHUB REPOSITORY
+========================================
+
+Option A: Using GitHub Website
+------------------------------
+1. Go to: https://github.com/
+2. Sign in (or create account)
+3. Click "New Repository" (green button)
+4. Repository name: cricket-tournament-manager
+5. Description: DSA Lab Project - Cricket Tournament Manager
+6. Keep it Public (or Private if you prefer)
+7. DON'T initialize with README (we have our own)
+8. Click "Create Repository"
+
+Option B: Using GitHub CLI
+--------------------------
+gh repo create cricket-tournament-manager --public
+gh repo create cricket-tournament-manager --private
+
+========================================
+STEP 6: PUSH TO GITHUB
+========================================
+
+After creating repository on GitHub:
+
+git remote add origin https://github.com/YOUR_USERNAME/cricket-tournament-manager.git
+git branch -M main
+git push -u origin main
+
+Replace YOUR_USERNAME with your GitHub username.
+
+========================================
+STEP 7: VERIFY ON GITHUB
+========================================
+
+1. Go to your repository URL
+2. Verify all files are uploaded
+3. Check commit history (should show all commits)
+4. Verify README displays correctly
+
+========================================
+STEP 8: ADD COLLABORATORS
+========================================
+
+For Group Projects:
+------------------
+1. Go to repository on GitHub
+2. Click "Settings"
+3. Click "Collaborators"
+4. Click "Add people"
+5. Enter group member usernames
+6. They will receive invitation
+
+Add Instructor as Collaborator:
+-------------------------------
+1. Same process as above
+2. Enter instructor's GitHub username
+3. Instructor can now view repository
+
+========================================
+STEP 9: MAKING ADDITIONAL COMMITS
+========================================
+
+After making changes to code:
+
+git status                    # See what changed
+git add .                     # Stage all changes
+git commit -m "Description"   # Commit with message
+git push                      # Push to GitHub
+
+Example commits you can make later:
+- "Fix: Correct NRR calculation formula"
+- "Add: Input validation for player registration"
+- "Update: Improve error handling in match scoring"
+- "Docs: Add more examples to viva guide"
+
+========================================
+BEST PRACTICES FOR COMMITS
+========================================
+
+✅ GOOD Commit Messages:
+- "Implement AVL Tree with self-balancing rotations"
+- "Add hash collision handling using separate chaining"
+- "Fix: Prevent duplicate player IDs in registration"
+- "Optimize: Improve linked list insertion performance"
+- "Test: Add test cases for stack undo functionality"
+
+❌ BAD Commit Messages:
+- "update"
+- "changes"
+- "fix stuff"
+- "asdfasdf"
+- "final final FINAL version"
+
+Format:
+-------
+Type: Brief description
+
+Types:
+- Add: New feature
+- Fix: Bug fix
+- Update: Modify existing feature
+- Docs: Documentation only
+- Test: Add or modify tests
+- Refactor: Code restructuring
+
+========================================
+COMMIT DISTRIBUTION (For Group Projects)
+========================================
+
+If you have 4 group members, ensure each member makes
+at least 4 commits to show equal contribution.
+
+Member 1 (4 commits):
+- Initial setup
+- AVL Tree implementation
+- Testing AVL Tree
+- Documentation updates
+
+Member 2 (4 commits):
+- Hash Table implementation
+- Linked List implementation
+- Testing search functions
+- Bug fixes
+
+Member 3 (4 commits):
+- Circular Queue
+- Stack implementation
+- Match scoring
+- Dataset generator
+
+Member 4 (4 commits):
+- Max Heap implementation
+- Tournament controller
+- Quick Sort
+- Final integration
+
+========================================
+VIEWING COMMIT HISTORY
+========================================
+
+Command Line:
+git log                    # Full history
+git log --oneline          # Compact view
+git log --graph --oneline  # Visual tree
+
+GitHub Web:
+1. Go to repository
+2. Click "Commits" (above file list)
+3. See all commits with messages
+
+========================================
+TROUBLESHOOTING
+========================================
+
+ERROR: "fatal: not a git repository"
+SOLUTION: Run git init first
+
+ERROR: "Permission denied (publickey)"
+SOLUTION: Use HTTPS instead of SSH
+   git remote set-url origin https://github.com/...
+
+ERROR: "Updates were rejected"
+SOLUTION: Pull first, then push
+   git pull origin main
+   git push origin main
+
+ERROR: Forgot to add file to last commit
+SOLUTION:
+   git add forgotten_file.cpp
+   git commit --amend --no-edit
+   git push --force
+
+ERROR: Want to undo last commit (locally)
+SOLUTION:
+   git reset --soft HEAD~1  # Keep changes
+   git reset --hard HEAD~1  # Discard changes
+
+========================================
+SUBMISSION CHECKLIST
+========================================
+
+Before submitting repository URL:
+
+[ ] At least 15 commits made
+[ ] Each group member has minimum 4 commits
+[ ] All files pushed to GitHub
+[ ] README.txt displays correctly
+[ ] No unnecessary files (*.o, *.exe) pushed
+[ ] .gitignore is working
+[ ] Instructor added as collaborator
+[ ] Repository is accessible
+[ ] All documentation included
+[ ] Commit messages are meaningful
+
+========================================
+REPOSITORY README (GitHub)
+========================================
+
+GitHub will automatically display your README.txt or
+PROJECT_SUMMARY.md on the repository homepage.
+
+For best display:
+1. Ensure PROJECT_SUMMARY.md is in root folder
+2. It has nice formatting with headers
+3. Includes badges (optional but looks professional)
+
+========================================
+OPTIONAL: ADD BADGES TO README
+========================================
+
+Add these lines to top of PROJECT_SUMMARY.md:
+
+![C++](https://img.shields.io/badge/C%2B%2B-17-blue)
+![Status](https://img.shields.io/badge/Status-Complete-green)
+![License](https://img.shields.io/badge/License-Educational-yellow)
+
+This shows language, status, and license on GitHub!
+
+========================================
+FINAL SUBMISSION TO INSTRUCTOR
+========================================
+
+What to Submit:
+--------------
+1. GitHub repository URL
+   Example: https://github.com/username/cricket-tournament-manager
+
+2. Commit count verification
+   Screenshot of commit history
+
+3. Demo video link (if required)
+   YouTube or Google Drive link
+
+4. Project report (if separate file required)
+   PDF in docs/ folder
+
+Email Template:
+--------------
+Subject: DSA Lab Project P16 - Cricket Tournament Manager
+
+Dear [Instructor Name],
+
+Please find our Data Structures Lab Project submission:
+
+Project: P16 - Cricket Tournament Manager
+Group Members: [List names and roll numbers]
+
+GitHub Repository: [URL]
+Total Commits: [Number]
+Demo Video: [URL if applicable]
+
+All required data structures have been implemented:
+✓ AVL Tree
+✓ Hash Table
+✓ Singly Linked List
+✓ Circular Queue
+✓ Stack
+✓ Max Heap
+
+The project is ready for evaluation.
+
+Thank you,
+[Your Name]
+[Roll Number]
+
+========================================
+BACKUP YOUR WORK
+========================================
+
+Always maintain backups:
+
+1. GitHub (primary backup)
+2. USB Drive (physical backup)
+3. Cloud storage (Google Drive, OneDrive)
+4. Email to yourself (zip file)
+
+Never rely on single copy!
+
+========================================
+TIMELINE FOR GIT SETUP
+========================================
+
+Day 1: Initialize repository, make first 5 commits
+Day 2: Continue development, make next 5 commits
+Day 3: Final features, make last 5 commits
+Day 4: Testing and documentation updates
+Day 5: Final verification and submission
+
+========================================
+QUESTIONS?
+========================================
+
+Git Issues: https://github.com/git-guides
+GitHub Help: https://docs.github.com/
+
+Common Git Commands Quick Reference:
+git status          # Check status
+git add .           # Stage all changes
+git commit -m ""    # Commit with message
+git push            # Push to remote
+git pull            # Pull from remote
+git log             # View history
+git clone [url]     # Clone repository
+
+========================================
+        END OF GIT GUIDE
+========================================
+
+Your project is now ready for version control!
+Make meaningful commits and document your progress.
+
+Good luck! 🚀

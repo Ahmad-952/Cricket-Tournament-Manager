@@ -1,0 +1,436 @@
+========================================
+  VIVA PREPARATION GUIDE
+  Cricket Tournament Manager Project
+========================================
+
+This guide helps you prepare for your individual viva examination.
+Read this carefully and practice explaining each concept.
+
+========================================
+1. PROJECT OVERVIEW QUESTIONS
+========================================
+
+Q: What is this project about?
+A: This is a Cricket Tournament Manager (PSL style) that manages teams,
+   players, matches, and tournament statistics using 6 manually implemented
+   data structures: AVL Tree, Hash Table, Linked List, Circular Queue,
+   Stack, and Max Heap.
+
+Q: What are the main features?
+A: Team management, player registration, fixture generation, ball-by-ball
+   match scoring with undo functionality, points table with NRR calculation,
+   and player leaderboards (top run scorers and wicket takers).
+
+Q: Why did you use C++ and not Python or Java?
+A: This is a Data Structures course project. The requirement was C++17
+   to demonstrate low-level implementation of data structures using
+   pointers and manual memory management.
+
+========================================
+2. AVL TREE QUESTIONS
+========================================
+
+Q: What is an AVL Tree?
+A: An AVL Tree is a self-balancing Binary Search Tree where the height
+   difference (balance factor) between left and right subtrees of any
+   node is at most 1.
+
+Q: Why did you use AVL Tree for player management?
+A: Because we need fast search, insertion, and deletion operations.
+   AVL Tree guarantees O(log n) time for all these operations even
+   with 1000+ players. It's better than a regular BST which can
+   become unbalanced.
+
+Q: What is the balance factor?
+A: Balance Factor = Height(Left Subtree) - Height(Right Subtree)
+   For AVL Tree: Balance Factor must be -1, 0, or +1
+
+Q: What are the 4 rotation cases?
+A: 1. LL (Left-Left): Right rotation
+   2. RR (Right-Right): Left rotation
+   3. LR (Left-Right): Left rotation on child, then right rotation on parent
+   4. RL (Right-Left): Right rotation on child, then left rotation on parent
+
+Q: Explain Right Rotation (LL Case):
+A: When left subtree is too heavy (balance factor > 1), we rotate right:
+   
+        y                    x
+       / \                  / \
+      x   T3    --->       T1  y
+     / \                      / \
+    T1  T2                   T2  T3
+
+Q: What is the time complexity of AVL operations?
+A: Search: O(log n)
+   Insert: O(log n)
+   Delete: O(log n)
+   Space: O(n)
+
+========================================
+3. HASH TABLE QUESTIONS
+========================================
+
+Q: What is a Hash Table?
+A: A data structure that stores key-value pairs and uses a hash function
+   to compute an index where values are stored, allowing O(1) average
+   lookup time.
+
+Q: Why use Hash Table for player name search?
+A: Names are strings, not numeric IDs. Hash Table allows fast lookup
+   by name in O(1) average time, which is faster than searching through
+   the entire AVL Tree.
+
+Q: What hash function did you use?
+A: Sum of ASCII values of all characters in the name, then modulo
+   the table size.
+   
+   Example: "Ali" = A(65) + l(108) + i(105) = 278
+   Index = 278 % 100 = 78
+
+Q: What is collision?
+A: When two different keys produce the same hash value (same index).
+   Example: "Ali" and "Zac" might hash to the same index.
+
+Q: How did you handle collisions?
+A: Using Separate Chaining - each array index contains a linked list.
+   When collision occurs, we add the new entry to the linked list at
+   that index.
+
+Q: What is the time complexity?
+A: Average case: O(1) for search, insert, delete
+   Worst case: O(n) when all keys hash to same index
+   Space: O(n + m) where n=entries, m=table size
+
+========================================
+4. LINKED LIST QUESTIONS
+========================================
+
+Q: What is a Singly Linked List?
+A: A linear data structure where each node contains data and a pointer
+   to the next node. The last node points to NULL.
+
+Q: Why use Linked List for match history?
+A: Because we don't know in advance how many matches a team will play.
+   Linked List grows dynamically without wasting space. We also only
+   need sequential access (display history in order).
+
+Q: What does each node contain in your project?
+A: Each node contains: Match ID, opponent name, date, runs scored,
+   runs conceded, result (Won/Lost/Tied), and pointer to next match.
+
+Q: How do you insert a new match?
+A: We traverse to the end of the list and add the new node there.
+   This maintains chronological order.
+
+Q: Time complexity of operations?
+A: Insert at end: O(n) - must traverse to end
+   Search: O(n) - must check each node
+   Display: O(n) - traverse entire list
+   Space: O(n)
+
+========================================
+5. CIRCULAR QUEUE QUESTIONS
+========================================
+
+Q: What is a Circular Queue?
+A: A queue where the last position is connected back to the first,
+   forming a circle. When rear reaches the end, it wraps around to
+   the beginning if space is available.
+
+Q: Why use Circular Queue for fixtures?
+A: Tournament fixtures are cyclic in nature (rounds repeat).
+   Circular Queue efficiently uses space by reusing positions after
+   dequeue. It's perfect for round-robin scheduling.
+
+Q: How does it differ from regular queue?
+A: Regular queue: When rear reaches end, queue is "full" even if
+   front positions are empty.
+   Circular queue: Uses modulo arithmetic to wrap around and reuse space.
+
+Q: How do you check if queue is full?
+A: We maintain a counter. When counter equals MAX_SIZE, queue is full.
+
+Q: What operations did you implement?
+A: - enqueue(): Add fixture at rear
+   - dequeue(): Remove fixture from front
+   - isEmpty(): Check if no fixtures
+   - isFull(): Check if queue full
+   - display(): Show all fixtures
+
+Q: Time complexity?
+A: All operations: O(1)
+   Space: O(n)
+
+========================================
+6. STACK QUESTIONS
+========================================
+
+Q: What is a Stack?
+A: A LIFO (Last In, First Out) data structure. The last element added
+   is the first one removed. Like a stack of plates.
+
+Q: Why use Stack for undo functionality?
+A: Stack's LIFO property is perfect for undo. The most recent action
+   (last ball) needs to be undone first.
+
+Q: What do you store in the stack?
+A: Complete match state: total runs, wickets, legal balls, overs,
+   extras, current batsman stats, current bowler stats.
+
+Q: How does undo work step-by-step?
+A: 1. Before recording each ball, push current match state to stack
+   2. Update the score (record the ball)
+   3. When undo requested: pop previous state from stack
+   4. Restore all values from that state
+   5. Scoreboard now shows previous state
+
+Q: What if stack is empty when undo is pressed?
+A: We check isEmpty() before popping. If empty, we display error:
+   "No balls to undo!"
+
+Q: Time complexity?
+A: Push: O(1)
+   Pop: O(1)
+   isEmpty: O(1)
+   Space: O(n) where n = number of balls bowled
+
+========================================
+7. MAX HEAP QUESTIONS
+========================================
+
+Q: What is a Max Heap?
+A: A complete binary tree where each parent node is greater than or
+   equal to its children. The maximum element is always at the root.
+
+Q: Why use Max Heap for leaderboards?
+A: We need to find top 10 players efficiently. Max Heap gives us the
+   maximum element in O(1) time and allows efficient extraction of
+   top k elements.
+
+Q: How is heap stored in memory?
+A: As an array. For index i:
+   - Parent: (i-1)/2
+   - Left child: 2*i + 1
+   - Right child: 2*i + 2
+
+Q: What is heapify?
+A: Process of maintaining heap property after insertion or deletion.
+   - HeapifyUp: Move element up until parent is larger (after insert)
+   - HeapifyDown: Move element down until children are smaller (after extract)
+
+Q: How do you get top 10 players?
+A: 1. Insert all players into heap
+   2. Extract maximum 10 times
+   3. Each extraction gives next highest scorer
+
+Q: Time complexity?
+A: Insert: O(log n)
+   Extract Max: O(log n)
+   Get Max: O(1)
+   Build Heap: O(n)
+   Space: O(n)
+
+========================================
+8. QUICK SORT QUESTIONS
+========================================
+
+Q: Why implement Quick Sort?
+A: Project requirement: no STL sort() allowed. Quick Sort is efficient
+   for sorting points table by points and NRR.
+
+Q: How does Quick Sort work?
+A: 1. Choose a pivot element (we use last element)
+   2. Partition: Put smaller elements left, larger elements right
+   3. Recursively sort left and right partitions
+
+Q: What are you sorting in this project?
+A: Teams in the points table, sorted by:
+   1st priority: Points (descending)
+   2nd priority: Net Run Rate (descending) if points are equal
+
+Q: Time complexity?
+A: Best/Average: O(n log n)
+   Worst: O(n²) - when pivot is always smallest/largest
+   Space: O(log n) for recursion stack
+
+========================================
+9. NET RUN RATE (NRR) QUESTIONS
+========================================
+
+Q: What is Net Run Rate?
+A: A cricket statistic used to rank teams with equal points.
+   It measures run-scoring rate minus run-conceding rate.
+
+Q: What is the formula?
+A: NRR = (Total Runs Scored / Total Overs Faced)
+         - (Total Runs Conceded / Total Overs Bowled)
+
+Q: Give an example:
+A: Team A: Scored 500 runs in 50 overs, Conceded 450 runs in 50 overs
+   NRR = (500/50) - (450/50) = 10 - 9 = +1.0
+
+Q: Why is NRR important?
+A: When two teams have equal points, the team with higher NRR ranks
+   higher. It's a tiebreaker in tournament standings.
+
+========================================
+10. GENERAL CODING QUESTIONS
+========================================
+
+Q: Why did you not use STL vector, map, etc.?
+A: Project requirement is to implement data structures manually to
+   demonstrate understanding. Using STL would defeat the learning purpose.
+
+Q: How did you manage memory?
+A: - Used new/delete for dynamic allocation
+   - Implemented destructors in all classes
+   - Freed memory in destructors to prevent leaks
+   - Used proper pointer management
+
+Q: What is time complexity of your most expensive operation?
+A: Conducting a complete match with ball-by-ball scoring can be
+   expensive if match has 240 balls (20 overs × 6 balls × 2 innings).
+   Each ball is O(1) to record, so total is O(1) per ball.
+
+Q: How did you test with 1000+ records?
+A: Created DatasetGenerator.cpp that randomly generates player records
+   with realistic names, ages, roles, and statistics. This tests AVL
+   Tree and Hash Table with large datasets.
+
+========================================
+11. MATCH SCORING QUESTIONS
+========================================
+
+Q: Explain ball-by-ball scoring:
+A: For each ball, user enters:
+   - Runs scored (0-6)
+   - Is it a wicket? (yes/no)
+   - Is it a wide? (yes/no)
+   - Is it a no-ball? (yes/no)
+   - Is it a bye/leg-bye? (yes/no)
+   
+   System updates score accordingly following cricket rules.
+
+Q: What cricket rules did you implement?
+A: - 6 legal balls = 1 over
+   - Wide/No-ball = extra run + not a legal ball
+   - Can't be out on a no-ball
+   - Innings ends at 10 wickets or all overs completed
+   - Second innings ends if target chased
+
+========================================
+12. COMPLEXITY ANALYSIS
+========================================
+
+Operation                    | Time Complexity
+-----------------------------|----------------
+Insert player (AVL)          | O(log n)
+Search player by ID          | O(log n)
+Search player by name (Hash) | O(1) average
+Add match to history         | O(n) - traverse to end
+Enqueue fixture              | O(1)
+Record ball                  | O(1)
+Undo ball                    | O(1)
+Insert into heap             | O(log n)
+Get top 10 players           | O(10 × log n)
+Sort points table (Quick)    | O(n log n)
+
+========================================
+13. DRY RUN EXAMPLES
+========================================
+
+EXAMPLE 1: AVL Insert with Rotation
+------------------------------------
+Insert 10, 20, 30 into empty AVL Tree
+
+Step 1: Insert 10
+     10
+
+Step 2: Insert 20
+     10
+       \
+        20
+
+Step 3: Insert 30
+     10
+       \
+        20
+          \
+           30
+
+Balance Factor of 10 = -2 (RIGHT HEAVY)
+This is RR case → Left Rotation
+
+After rotation:
+      20
+     /  \
+    10   30
+
+EXAMPLE 2: Hash Table Collision
+---------------------------------
+Table size = 10
+Insert "Ali" and "Bob"
+
+"Ali": A(65) + l(108) + i(105) = 278
+       Index = 278 % 10 = 8
+
+"Bob": B(66) + o(111) + b(98) = 275
+       Index = 275 % 10 = 5
+
+No collision. Both stored at different indices.
+
+If "Zac": Z(90) + a(97) + c(99) = 286
+         Index = 286 % 10 = 6
+
+EXAMPLE 3: Stack Undo
+----------------------
+Match state before ball:
+Runs=50, Wickets=2, Overs=5.3
+
+1. Push state to stack
+2. Record 4 runs: Runs=54, Wickets=2, Overs=5.4
+3. User presses undo
+4. Pop stack: Restore Runs=50, Wickets=2, Overs=5.3
+
+========================================
+14. QUESTIONS ABOUT YOUR CODE
+========================================
+
+Q: Show me your AVL insert function
+A: [Open AVLTree.cpp and explain insertNode() function]
+
+Q: Explain your hash function
+A: [Open HashTable.cpp and explain hashFunction()]
+
+Q: How did you implement Quick Sort?
+A: [Open Tournament.cpp and explain partition() and quickSort()]
+
+Q: Walk me through the undo functionality
+A: [Open Match.cpp and explain recordBall() and undoLastBall()]
+
+========================================
+15. FINAL TIPS
+========================================
+
+✓ Practice explaining in simple words (like teaching a friend)
+✓ Draw diagrams for tree rotations and heap structure
+✓ Run the program before viva and test all features
+✓ Know time complexity of every operation
+✓ Be honest if you don't know something
+✓ Show enthusiasm about what you learned
+✓ Practice dry runs on paper
+✓ Understand WHY you chose each data structure
+✓ Be ready to modify code if asked
+
+CONFIDENCE BUILDERS:
+- You implemented 6 data structures from scratch
+- You handled 1000+ records efficiently
+- You built a complete working system
+- You understand time complexity
+- You can explain every line of your code
+
+Good luck with your viva! 🏏
+
+========================================
+        END OF VIVA GUIDE
+========================================

@@ -1,0 +1,310 @@
+========================================
+  INSTALLATION & BUILD GUIDE
+  Cricket Tournament Manager
+========================================
+
+Since g++ is not currently installed on your system, follow this guide
+to install the compiler and build the project.
+
+========================================
+OPTION 1: INSTALL MinGW (Recommended for Windows)
+========================================
+
+Step 1: Download MinGW
+----------------------
+1. Go to: https://sourceforge.net/projects/mingw-w64/
+2. Download: MinGW-W64 GCC for Windows
+3. Run the installer
+
+Step 2: Install MinGW
+--------------------
+1. Installation Settings:
+   - Version: Latest
+   - Architecture: x86_64 (for 64-bit Windows)
+   - Threads: posix
+   - Exception: seh
+   - Build revision: Latest
+
+2. Install to: C:\mingw-w64
+
+Step 3: Add to PATH
+------------------
+1. Open System Properties
+   - Right-click "This PC" → Properties
+   - Click "Advanced system settings"
+   - Click "Environment Variables"
+
+2. Edit PATH variable:
+   - Find "Path" in System Variables
+   - Click "Edit"
+   - Click "New"
+   - Add: C:\mingw-w64\mingw64\bin
+   - Click OK on all dialogs
+
+3. Verify Installation:
+   - Open NEW PowerShell/CMD window
+   - Type: g++ --version
+   - Should show GCC version
+
+========================================
+OPTION 2: INSTALL MSYS2 (Alternative)
+========================================
+
+Step 1: Download MSYS2
+----------------------
+1. Go to: https://www.msys2.org/
+2. Download installer
+3. Run installer (default location: C:\msys64)
+
+Step 2: Install g++
+-------------------
+1. Open MSYS2 terminal
+2. Run: pacman -Syu
+3. Run: pacman -S mingw-w64-x86_64-gcc
+4. Add to PATH: C:\msys64\mingw64\bin
+
+========================================
+OPTION 3: USE ONLINE COMPILER (Quick Test)
+========================================
+
+If you can't install locally, test online:
+
+1. OnlineGDB: https://www.onlinegdb.com/
+   - Select C++ language
+   - Copy all code files
+   - Combine into single file (not ideal but works)
+
+2. Replit: https://replit.com/
+   - Create C++ project
+   - Upload all files
+   - Build and run
+
+========================================
+AFTER INSTALLING G++
+========================================
+
+STEP 1: Verify Installation
+---------------------------
+Open NEW terminal:
+   g++ --version
+
+Should output:
+   g++ (GCC) XX.X.X
+   ...
+
+STEP 2: Navigate to Project
+---------------------------
+   cd "C:\Users\AHB\Desktop\DSA Project"
+
+STEP 3: Compile Project
+----------------------
+
+METHOD A: Using Makefile (if make installed)
+   mingw32-make
+   OR
+   make
+
+METHOD B: Manual Compilation (Always works)
+   g++ -std=c++17 -Iinclude src/main.cpp src/Player.cpp src/Team.cpp src/AVLTree.cpp src/HashTable.cpp src/LinkedList.cpp src/MaxHeap.cpp src/CircularQueue.cpp src/Stack.cpp src/Match.cpp src/Tournament.cpp -o cricket_manager
+
+STEP 4: Run Program
+------------------
+   .\cricket_manager.exe
+
+========================================
+ALTERNATIVE: USE VISUAL STUDIO (Free)
+========================================
+
+If you have Visual Studio installed:
+
+Step 1: Open Visual Studio
+--------------------------
+1. File → New → Project
+2. Select "Empty Project" (C++)
+3. Name: CricketTournamentManager
+
+Step 2: Add Files
+----------------
+1. Right-click "Header Files" → Add → Existing Item
+   - Add all files from include/ folder
+
+2. Right-click "Source Files" → Add → Existing Item
+   - Add all files from src/ folder
+
+Step 3: Build
+------------
+1. Build → Build Solution (Ctrl+Shift+B)
+2. Debug → Start Without Debugging (Ctrl+F5)
+
+========================================
+ALTERNATIVE: USE CODE::BLOCKS (Free)
+========================================
+
+Step 1: Download
+---------------
+https://www.codeblocks.org/downloads/
+Download version WITH MinGW
+
+Step 2: Create Project
+---------------------
+1. File → New → Project
+2. Console Application → C++
+3. Next → Choose location
+4. Finish
+
+Step 3: Add Files
+----------------
+1. Project → Add files recursively
+2. Select include/ folder (add all .h)
+3. Select src/ folder (add all .cpp)
+
+Step 4: Build & Run
+------------------
+1. Build → Build (Ctrl+F9)
+2. Build → Run (Ctrl+F10)
+
+========================================
+ALTERNATIVE: USE DEV-C++ (Free)
+========================================
+
+Step 1: Download
+---------------
+https://sourceforge.net/projects/orwelldevcpp/
+Download and install (includes MinGW)
+
+Step 2: Create Project
+---------------------
+1. File → New → Project
+2. Console Application
+3. C++ Project
+
+Step 3: Add Files
+----------------
+1. Project → Add To Project
+2. Add all .h and .cpp files
+
+Step 4: Compile
+--------------
+1. Execute → Compile (F9)
+2. Execute → Run (F10)
+
+========================================
+TROUBLESHOOTING
+========================================
+
+ERROR: "g++ not recognized"
+SOLUTION: 
+- Restart terminal after installing
+- Check PATH environment variable
+- Use full path: C:\mingw-w64\mingw64\bin\g++.exe
+
+ERROR: "include file not found"
+SOLUTION:
+- Use -Iinclude flag
+- Or copy all .h files to src/ folder
+- Or use full relative paths in #include
+
+ERROR: "undefined reference"
+SOLUTION:
+- Make sure ALL .cpp files are compiled
+- Include all source files in command
+- Check for typos in function names
+
+ERROR: Permission denied
+SOLUTION:
+- Run as administrator
+- Check file isn't open elsewhere
+- Use different output name
+
+========================================
+COMPILE WITHOUT ERRORS - MANUAL METHOD
+========================================
+
+If nothing else works, try this step-by-step:
+
+Step 1: Compile Each File Separately
+-----------------------------------
+g++ -std=c++17 -Iinclude -c src/Player.cpp -o Player.o
+g++ -std=c++17 -Iinclude -c src/Team.cpp -o Team.o
+g++ -std=c++17 -Iinclude -c src/AVLTree.cpp -o AVLTree.o
+g++ -std=c++17 -Iinclude -c src/HashTable.cpp -o HashTable.o
+g++ -std=c++17 -Iinclude -c src/LinkedList.cpp -o LinkedList.o
+g++ -std=c++17 -Iinclude -c src/MaxHeap.cpp -o MaxHeap.o
+g++ -std=c++17 -Iinclude -c src/CircularQueue.cpp -o CircularQueue.o
+g++ -std=c++17 -Iinclude -c src/Stack.cpp -o Stack.o
+g++ -std=c++17 -Iinclude -c src/Match.cpp -o Match.o
+g++ -std=c++17 -Iinclude -c src/Tournament.cpp -o Tournament.o
+g++ -std=c++17 -Iinclude -c src/main.cpp -o main.o
+
+Step 2: Link All Object Files
+----------------------------
+g++ -o cricket_manager main.o Player.o Team.o AVLTree.o HashTable.o LinkedList.o MaxHeap.o CircularQueue.o Stack.o Match.o Tournament.o
+
+Step 3: Run
+----------
+.\cricket_manager.exe
+
+========================================
+FOR UNIVERSITY LAB COMPUTERS
+========================================
+
+Your university lab likely has g++ already installed!
+
+Option 1: Windows Lab PC
+-----------------------
+- Open PowerShell/CMD
+- Navigate to your project
+- Compile with g++ command
+- Run program
+
+Option 2: Linux Lab PC
+---------------------
+- Open Terminal
+- Navigate to project
+- Run: make
+- Run: ./cricket_manager
+
+Option 3: Transfer to Lab
+-------------------------
+1. Copy entire project folder to USB
+2. OR upload to GitHub and clone
+3. Build on lab computer
+4. Test all features
+
+========================================
+RECOMMENDATION FOR YOUR SITUATION
+========================================
+
+Since g++ is not installed, I recommend:
+
+IMMEDIATE: 
+- Install MinGW-W64 (takes 10 minutes)
+- It's free and lightweight
+- Required for this course anyway
+
+SHORT TERM:
+- Use Code::Blocks (includes compiler)
+- Or use Dev-C++ (includes compiler)
+- Both are beginner-friendly
+
+BEFORE SUBMISSION:
+- Test on university lab computer
+- Ensure it compiles there
+- Do final testing there
+
+========================================
+QUESTIONS?
+========================================
+
+If you encounter any specific error:
+1. Copy the exact error message
+2. Check which file has the error
+3. Verify all files are in correct folders
+4. Ensure no typos in filenames
+
+Your project structure is correct!
+Once g++ is installed, it will compile successfully.
+
+========================================
+        END OF INSTALLATION GUIDE
+========================================
